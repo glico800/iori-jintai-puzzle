@@ -1,0 +1,115 @@
+:root{color-scheme:light;--ink:#2a1a3a;--sun:#ffd43b;--bg:#16968a;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.4 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+/* 画面は 体の 上に のせる。ボタンの ない ところは、下の canvas に さわれる */
+section{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none}
+section button,#lvGrid,#resBox,#page{pointer-events:auto}
+.space{flex:1;min-height:0;width:100%}
+h1,h2,p{margin:0;font-weight:400}
+b{font-weight:400}
+p,#msg span{text-wrap:balance;word-break:auto-phrase}
+rt{font-size:.42em;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer;min-height:54px;padding:6px 14px;border-radius:18px;background:#fff;border:var(--line);box-shadow:0 5px 0 var(--ink);touch-action:manipulation}
+button:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button small{display:block;font-size:14px;line-height:1.3}
+#mute{position:fixed;right:12px;top:12px;width:56px;padding:0;display:grid;place-items:center;z-index:3}
+#mute svg{width:28px}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+#bar{position:fixed;left:12px;right:80px;top:12px;display:flex;align-items:center;gap:10px;z-index:2;pointer-events:none}
+#bar button{pointer-events:auto;white-space:nowrap}
+#info{flex:1;text-align:center;color:#fff;font-size:24px;white-space:nowrap;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+#info.hurry{color:#ffe14d;animation:beat 1s infinite}
+@keyframes beat{30%{scale:1.12}}
+
+/* タイトル */
+#title{padding:max(74px,8vh) 14px 12px;align-items:center;text-align:center}
+h1{font-size:clamp(54px,18.5vw,120px);line-height:1.05;white-space:nowrap;color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+#hero{margin:4px 0 8px}
+#menu{display:grid;gap:14px;width:min(560px,100%)}
+#who{display:grid;grid-template-columns:1fr .8fr .8fr 1.35fr;gap:7px}
+#who button{padding:4px 2px;font-size:min(16px,3.9vw);white-space:nowrap;background:#d3f3ec}
+#who button[aria-pressed=true]{background:var(--ink);color:#fff}
+#goUp{background:var(--sun);font-size:27px;line-height:1.25;min-height:82px;padding-inline:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two button{font-size:20px;line-height:1.25;min-height:68px;padding-inline:4px}
+#goPick{background:#ff8f7a}
+#menu>small{color:#fff;font-size:12px}
+
+/* レベル */
+#levels{padding:84px 14px 14px}
+#lvGrid{margin:auto;width:min(620px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;display:grid;gap:15px;padding:4px 4px 10px}
+#lvGrid button{position:relative;display:flex;align-items:center;gap:14px;text-align:left;font-size:25px;line-height:1.25;min-height:104px;padding:6px 14px;background:#ffd3da}
+#lvGrid .b{background:#e6dcff}
+#lvGrid .x{background:var(--ink);color:#ffe14d}
+#lvGrid canvas{width:84px;height:84px;flex:none}
+#lvGrid i{position:absolute;right:12px;top:4px;font-style:normal;font-size:30px;color:#ffc21a;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#lvGrid .x i{-webkit-text-stroke-color:#fff}
+
+/* パズル */
+#puzzle{padding-top:80px;display:grid;grid-template:78px minmax(0,1fr) minmax(200px,30%)/minmax(0,1fr)}
+#msg{margin:0 12px;align-self:center;background:#fff;border:var(--line);border-radius:18px;padding:5px 12px 7px;text-align:center;line-height:1.3;min-height:70px;display:grid;align-content:center}
+#msg b{font-size:23px}
+#msg span{font-size:16px}
+#board{margin:8px 10px 10px}
+
+/* けっか */
+#result{padding-top:78px;align-items:center}
+#resHead{font-size:clamp(44px,14vw,92px);line-height:1.1;white-space:nowrap;color:var(--sun);-webkit-text-stroke:13px var(--ink);paint-order:stroke fill;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{scale:.3}}
+#resBox{width:100%;background:#fff;border-top:var(--line);border-radius:28px 28px 0 0;padding:14px 14px 22px;display:grid;gap:11px;justify-items:center;text-align:center;animation:up .3s ease-out}
+@keyframes up{from{translate:0 100%}}
+#resTime{font-size:17px}
+#resNew{display:flex;justify-content:center;gap:6px;width:min(560px,100%)}
+#resNew:empty{display:none}
+#resNew div{flex:0 1 104px;font-size:12px;line-height:1.3;word-break:auto-phrase;animation:pop .5s 1.2s cubic-bezier(.3,1.7,.5,1) backwards}
+#resNew canvas{width:min(78px,100%);height:auto;margin:0 auto 2px;filter:drop-shadow(0 2px 2px #2a1a3a88)}
+#resTip{background:#d3f3ec;border-radius:16px;padding:7px 14px 9px;width:min(560px,100%)}
+#resTip b{color:#0b6d63;font-size:15px}
+.row{display:grid;grid-template-columns:1.7fr 1fr;gap:12px;width:min(560px,100%)}
+#again{background:var(--sun);font-size:21px;line-height:1.2;min-height:66px}
+#other{font-size:16px;padding-inline:4px}
+
+/* ステッカーと 豆知識 */
+#book{padding:82px 14px 0;align-items:center}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(520px,100%);padding-bottom:14px}
+#tabs [aria-pressed=true]{background:var(--sun)}
+#page{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;width:min(860px,100%);padding:4px 2px 24px}
+.seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 10px;align-content:start;text-align:center;color:#fff;font-size:14px;line-height:1.3}
+.seals canvas{width:104px;height:104px;margin:0 auto 5px;filter:drop-shadow(0 3px 2px #0006)}
+.seals b{display:grid;place-items:center;width:98px;height:98px;margin:3px auto 8px;border-radius:50%;border:3px dashed #8fd8cd;font-size:40px;color:#8fd8cd}
+.facts{display:grid;gap:10px;align-content:start}
+.facts p{background:#ffe3e7;border:var(--line);border-radius:16px;padding:10px 14px;font-size:18px;line-height:1.5}
+.facts .b{background:#ece5ff}
+.facts .no{background:none;border:3px dashed #8fd8cd;color:#c9f3ec;font-size:15px}
+
+@media (min-width:700px) and (min-height:521px){
+  body{font-size:21px}#who button{font-size:19px}#msg b{font-size:28px}#msg span{font-size:20px}
+  .seals{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+/* よこ長：左に 体、右に ボタン */
+@media (orientation:landscape){
+  #title{display:grid;grid-template:auto minmax(0,1fr)/1fr 1fr;padding:12px 4vw 12px;gap:0 3vw}
+  h1{font-size:min(8.4vw,20vh);align-self:end;padding-top:62px}
+  #hero{grid-area:1/1/3/2;height:100%;margin:0}#title h1{grid-area:1/2}#menu{grid-area:2/2;align-self:center;justify-self:center}
+  #puzzle{grid-template:78px minmax(0,1fr)/minmax(0,1.25fr) minmax(0,1fr)}
+  #msg{grid-column:1/3}#board{grid-area:2/1}#tray{grid-area:2/2}
+  #lvGrid{grid-template-columns:1fr 1fr;width:min(860px,100%)}#lvGrid .x{grid-column:1/3;justify-self:center;min-width:52%}
+  #result{display:grid;grid-template:auto minmax(0,1fr)/1fr 1fr;padding:74px 16px 14px;gap:6px 14px}
+  #resHead{grid-area:1/2;justify-self:center;font-size:min(6.6vw,17vh)}#resBody{grid-area:1/1/3/2;height:100%}
+  #resBox{grid-area:2/2;border:var(--line);border-radius:28px;max-height:100%;overflow-y:auto}
+}
+/* スマホの よこ */
+@media (orientation:landscape) and (max-height:520px){
+  button{min-height:44px}h1,#resHead{-webkit-text-stroke-width:9px}h1{padding-top:0;margin-right:64px;font-size:min(7vw,17vh)}
+  #menu{gap:9px}#goUp{min-height:58px;font-size:20px}.two button{min-height:50px;font-size:15px}button small{font-size:12px}#who button{font-size:12px}#menu>small{font-size:10px}
+  #puzzle{padding-top:64px;grid-template-rows:46px minmax(0,1fr)}#msg{min-height:42px;display:flex;align-items:center;justify-content:center;gap:12px;padding:2px 12px}#msg b{font-size:18px}#msg span{font-size:14px}#board{margin:6px}
+  #levels{padding-top:68px}#lvGrid{gap:10px}#lvGrid button{min-height:70px;font-size:18px}#lvGrid canvas{width:58px;height:58px}
+  #result{padding-top:62px}#resBox{padding:8px 10px 10px;gap:6px}#resTime{font-size:13px}#resTip{padding:4px 10px;font-size:14px}#resTip b{font-size:12px}#resNew canvas{width:44px}#resNew div{font-size:10px}#again{min-height:46px;font-size:15px}#other{font-size:13px}
+  #book{padding-top:66px}#tabs{padding-bottom:9px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
